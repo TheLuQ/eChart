@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"node --env-file=.env.development backend-mock.mjs\" \"vite\"",
+    "dev": "concurrently \"node backend-mock.mjs\" \"vite --mode mock\"",
+    "emulator": "concurrently \"node backend-mock.mjs\" \"vite --mode emulator\"",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -16,6 +17,7 @@
     "@mui/material": "^7.2.0",
     "@mui/styled-engine": "^7.2.0",
     "@types/node": "^24.5.1",
+    "firebase": "^13.0.0",
     "pdf-lib": "^1.17.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

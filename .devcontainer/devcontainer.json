@@ -1,7 +1,7 @@
 {
-    "name": "eChart",
+    "name": "eChart-frontend",
     "dockerComposeFile": "docker-compose.yml",
-    "workspaceFolder": "/workspace",
+    "workspaceFolder": "/eChart-frontend",
     "service": "eChart",
     "customizations": {
         "vscode": {
@@ -9,6 +9,5 @@
                 "vitest.explorer"
             ]
         }
-    },
-    "postCreateCommand": "bash /configs/install-dependencies.sh"
+    }
 }

@@ -1,10 +1,13 @@
 import type { Sheet } from "../App"
 import { render, screen } from '@testing-library/react';
 import SheetList from "./SheetList";
+import { AuthProvider } from "../contexts/AuthProvider.mock";
 
 const customRender = (sheets: Sheet[], defaultGroupingOption?: number) =>
     render(
-        <SheetList sheets={sheets} defaultGroupingOption={defaultGroupingOption} />
+        <AuthProvider>
+            <SheetList sheets={sheets} defaultGroupingOption={defaultGroupingOption} />
+        </AuthProvider>
     )
 
 describe('sheet list', () => {

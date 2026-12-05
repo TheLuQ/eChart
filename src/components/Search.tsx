@@ -1,36 +1,26 @@
 import React, {
-  useEffect,
   useState,
   type SetStateAction
 } from "react"
 import { useParams } from "react-router-dom"
 import type { Sheet } from "../App"
+import { getSheets, getTitles } from "../api/bands"
+import { useAuth } from "../contexts/authContext"
+import { useApiQuery } from "../hooks/useApiQuery"
 import Navigation, { type NavigationProps } from "./Navigation"
-import SearchBar, { type SearchOption } from "./SearchBar"
+import SearchBar from "./SearchBar"
 
 interface MyProps extends NavigationProps {
   setFilteredSheets: React.Dispatch<SetStateAction<Sheet[]>>
 }
 
-async function getSheets(bandId: string | undefined, groupKeys: string[]): Promise<Sheet[]> {
-  const queryParams = new URLSearchParams()
-  groupKeys.forEach(groupKey => queryParams.append("group_key", groupKey))
-
-  const queryString = queryParams.toString()
-  const url = `/api/bands/${bandId}/sheets${queryString ? `?${queryString}` : ""}`
-
-  return fetch(url, {
-    method: "GET"
-  })
-    .then(res => res.json() as Promise<Sheet[]>)
-}
-
 export default function Search(props: MyProps) {
   const { setFilteredSheets, prevAction, nextAction } = props
   const { bandId } = useParams<{ bandId: string }>()
+  const { getIdToken } = useAuth()
 
   // State management
-  const [titleOptions, setTitleOptions] = useState<SearchOption[]>([])
+  const { data: titleOptions = [] } = useApiQuery(api => getTitles(api, bandId), [bandId])
   const [selSongs, setSelSongs] = useState<string[]>([])
   const [songError, setSongError] = useState(false)
 
@@ -45,21 +35,10 @@ export default function Search(props: MyProps) {
       return
     }
 
-    const filteredSheets = await getSheets(bandId, selSongs)
+    const filteredSheets = await getSheets({ getIdToken }, bandId, selSongs)
     setFilteredSheets(filteredSheets)
     nextAction?.()
   }
-
-  // Data fetching effect
-  useEffect(() => {
-    fetch(`/api/bands/${bandId}/titles`)
-      .then(res => res.json() as Promise<{ titles: SearchOption[] }>)
-      .then(({ titles }) => {
-        setTitleOptions(
-          [...titles].sort((left, right) => left.title.localeCompare(right.title))
-        )
-      })
-  }, [bandId])
 
   return (
     <>

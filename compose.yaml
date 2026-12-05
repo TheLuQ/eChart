@@ -1,34 +1,40 @@
 services:
-  backend:
+  rest-api:
     build:
       context: .
       dockerfile: Dockerfile.test.backend
       args:
-        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE}
+        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-node:22}
     volumes:
       - mockpdfs:/files
     container_name: composeback
+    profiles:
+      - development
     hostname: backendservice
     ports:
       - 127.0.0.1::5000
     networks:
-      - echart-backend_devcontainer_default
+      echart-backend_devcontainer_default:
+        aliases:
+          - backendservice
 
   frontend:
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        NODE_VERSION: ${NODE_VERSION}
-        NGINX_VERSION: ${NGINX_VERSION}
-        API_ENDPOINT: ${API_ENDPOINT}
+        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-node:22}
+        BUILD_MODE: mock
     container_name: composefront
-    env_file:
-      - .env
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-http://backendservice:5000}
+      VITE_FIREBASE_AUTH_EMULATOR_URL: ${VITE_FIREBASE_AUTH_EMULATOR_URL}
     ports:
       - 127.0.0.1:4322:8080
     networks:
       - echart-backend_devcontainer_default
+    depends_on:
+      - rest-api
 
 networks:
   echart-backend_devcontainer_default:

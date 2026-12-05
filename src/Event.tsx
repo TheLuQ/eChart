@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import {
     Paper,
@@ -17,7 +17,8 @@ import {
 } from '@mui/material'
 import { ArrowBack, CalendarToday, LocationOn, Schedule } from '@mui/icons-material'
 import SheetList from './components/SheetList'
-import type { Sheet } from './App'
+import { getEvent, getSheets } from './api/bands'
+import { useApiQuery } from './hooks/useApiQuery'
 
 export interface AgendaItem {
     time?: string
@@ -71,41 +72,20 @@ function a11yProps(index: number) {
     };
 }
 
-async function getSheets(bandId: string | undefined, titles: string[]): Promise<Sheet[]> {
-    const queryParams = new URLSearchParams()
-    titles.forEach((title) => queryParams.append('group_key', title))
-
-    const queryString = queryParams.toString()
-    const url = `/api/bands/${bandId}/sheets${queryString ? `?${queryString}` : ''}`
-
-    return fetch(url, {
-        method: 'GET'
-    })
-        .then(res => res.json() as Promise<Sheet[]>)
-}
-
 function Event() {
     const { bandId, eventId } = useParams<{ bandId: string; eventId: string }>()
-    const [event, setEvent] = useState<EventDetails | null>(null)
-    const [sheets, setSheets] = useState<Sheet[]>([])
-    const [loading, setLoading] = useState(true)
+    const { data, isLoading: loading } = useApiQuery(async api => {
+        const eventData = await getEvent(api, bandId, eventId)
+        const sheetsData = await getSheets(api, bandId, eventData.group_keys ?? [])
+        return { eventData, sheetsData }
+    }, [bandId, eventId])
+    const event = data?.eventData ?? null
+    const sheets = data?.sheetsData ?? []
     const [tabValue, setTabValue] = useState(0)
 
     const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
         setTabValue(newValue)
     }
-
-    useEffect(() => {
-        fetch(`/api/events/${eventId}`)
-            .then(res => res.json())
-            .then(async (eventData) => {
-                const sheetsData = await getSheets(bandId, eventData.group_keys ?? [])
-                setEvent(eventData)
-                setSheets(sheetsData)
-                setLoading(false)
-            })
-            .catch(() => setLoading(false))
-    }, [bandId, eventId])
 
     if (loading) {
         return (

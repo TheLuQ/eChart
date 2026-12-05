@@ -5,9 +5,10 @@ services:
     image: mcr.microsoft.com/devcontainers/typescript-node:22
     network_mode: bridge
     volumes:
-      - ../:/workspace
-      - node_modules:/workspace/node_modules
+      - ../:/eChart-frontend
+      - node_modules:/eChart-frontend/node_modules
       - configs:/configs
+      - certs:/usr/local/share/ca-certificates
     command: /bin/sh -c "while sleep 1000; do :; done"
     ports:
       - 127.0.0.1:51733:5173
@@ -15,5 +16,8 @@ services:
 
 volumes:
   node_modules:
+    external: true
   configs:
+    external: true
+  certs:
     external: true

@@ -1,13 +1,14 @@
 import { PDFDocument } from 'pdf-lib';
 import type { Sheet } from './App';
+import { apiFetch, type GetIdToken } from './api/client';
 
-export async function mergePdfs(sheets: Sheet[], title: string) {
+export async function mergePdfs(sheets: Sheet[], title: string, getIdToken: GetIdToken) {
     const inputUrls = buildUrls(sheets)
-    return fin(inputUrls).then(doc => saveFile(doc, title))
+    return fin(inputUrls, getIdToken).then(doc => saveFile(doc, title))
 }
 
-async function fin(urls: string[]) {
-    return loadUrls(urls).then(mergeDocs)
+async function fin(urls: string[], getIdToken: GetIdToken) {
+    return loadUrls(urls, getIdToken).then(mergeDocs)
 }
 
 function buildUrls(sheets: Sheet[]) {
@@ -40,14 +41,9 @@ async function mergeDocs(documents: PDFDocument[]) {
     return mergedPdf
 }
 
-async function loadUrls(urls: string[]) {
-    const documents = urls.map(url => fetch(url)
-        .then(res => {
-            if (res.ok)
-                return res.arrayBuffer()
-            else
-                throw Error(`Issues with URL ${url}`)
-        })
+async function loadUrls(urls: string[], getIdToken: GetIdToken) {
+    const documents = urls.map(url => apiFetch(url, { getIdToken })
+        .then(res => res.arrayBuffer())
         .then(PDFDocument.load)
     )
     return await Promise.all(documents)

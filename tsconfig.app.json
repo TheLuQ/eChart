@@ -27,7 +27,12 @@
     "types": [
       "vitest",
       "vitest/globals"
-    ]
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
   },
   "include": [
     "src"

@@ -3,6 +3,7 @@ import type { Sheet } from "../App";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "../contexts/AuthProvider.mock";
 
 const sheets = [{
     title: "Dusty Trails",
@@ -13,6 +14,7 @@ const titles = [{ group_key: "dusty-trails", title: "Dusty Trails" }];
 
 beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL) => Promise.resolve({
+        ok: true,
         json: async () => String(input).includes("/titles") ? { titles } : sheets
     } as Response)));
 });
@@ -24,17 +26,19 @@ afterAll(() => {
 it("filters sheets for the selected song", async () => {
     const setFilteredSheets = vi.fn();
     render(
-        <MemoryRouter initialEntries={["/bands/gos"]}>
-            <Routes>
-                <Route path="/bands/:bandId" element={
-                    <Search
-                        setFilteredSheets={setFilteredSheets}
-                        prevAction={() => { }}
-                        prevDisabled={true}
-                    />
-                } />
-            </Routes>
-        </MemoryRouter>
+        <AuthProvider>
+            <MemoryRouter initialEntries={["/bands/gos"]}>
+                <Routes>
+                    <Route path="/bands/:bandId" element={
+                        <Search
+                            setFilteredSheets={setFilteredSheets}
+                            prevAction={() => { }}
+                            prevDisabled={true}
+                        />
+                    } />
+                </Routes>
+            </MemoryRouter>
+        </AuthProvider>
     );
 
     await userEvent.click(screen.getByRole("combobox", { name: /select songs/i }));
@@ -45,4 +49,8 @@ it("filters sheets for the selected song", async () => {
     const result = setFilteredSheets.mock.lastCall?.[0] as Sheet[];
     expect(result[0].instrument_name_en).toEqual("tuba");
     expect(result[0].title).toEqual("Dusty Trails");
+    expect(fetch).toHaveBeenCalledWith(
+        "/api/bands/gos/titles",
+        expect.objectContaining({ headers: { Authorization: expect.stringMatching(/^Bearer .+/) as string } })
+    );
 });

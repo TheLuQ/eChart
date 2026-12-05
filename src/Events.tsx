@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
 import { Paper, Typography, Box, Card, CardContent, CardActions, Button } from '@mui/material'
 import { Link, useParams } from 'react-router-dom'
+import { getEvents } from './api/bands'
+import { useApiQuery } from './hooks/useApiQuery'
 
 export interface Event {
     id: string
@@ -12,14 +13,7 @@ export interface Event {
 
 function Events() {
     const { bandId } = useParams<{ bandId: string }>()
-    const [events, setEvents] = useState<Event[]>([])
-
-    useEffect(() => {
-        fetch(`/api/bands/${bandId}/events`)
-            .then(res => res.json())
-            .then(data => setEvents(data as Event[]))
-            .catch((res) => console.error('Failed to fetch events:', res))
-    }, [bandId])
+    const { data: events = [] } = useApiQuery(api => getEvents(api, bandId), [bandId])
 
     return (
         <>

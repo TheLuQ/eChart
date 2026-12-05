@@ -1,12 +1,20 @@
 import jsonServer from 'json-server'
 
-const backendUrl = new URL(process.env.DEV_PROXY_TARGET || 'http://0.0.0.0:5000');
 const filesDir = process.env.FILES_DIR || '/files';
 const server = jsonServer.create();
 const router = jsonServer.router('db.json');
 const middlewares = jsonServer.defaults();
 
 server.use(middlewares);
+
+server.get('/api/bands/:bandId/events/:eventId', (req, res) => {
+    const { bandId, eventId } = req.params;
+    const event = router.db.get('events').find({ id: eventId, bandId }).value();
+    if (!event) {
+        return res.status(404).json({ error: 'Not found' });
+    }
+    res.json(event);
+});
 
 server.get('/api/bands/:bandId/titles', (req, res) => {
     const sheets = router.db.get('sheets').filter({ bandId: req.params.bandId }).value();
@@ -27,6 +35,6 @@ server.get('/files/:bandId/:fileId', (req, res) => {
 
 server.use('/api', router);
 
-server.listen(Number(backendUrl.port), backendUrl.hostname, () => {
-    console.log(`JSON Server is running on ${backendUrl.origin}`);
+server.listen(5000, '0.0.0.0', () => {
+    console.log('JSON Server is listening on port 5000');
 });

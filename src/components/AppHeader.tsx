@@ -1,15 +1,15 @@
 import { useState } from 'react'
-import { AppBar, Box, Button, ClickAwayListener, MenuList, Toolbar, Typography } from '@mui/material'
+import { Alert, AppBar, Box, Button, ClickAwayListener, MenuList, Toolbar, Typography } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
 import HomeIcon from '@mui/icons-material/Home'
 import SearchIcon from '@mui/icons-material/Search'
 import EventIcon from '@mui/icons-material/Event'
 import { Link } from 'react-router-dom'
-import { useAppContext } from '../appContext'
+import { useBands } from '../contexts/bandsContext'
 import BandMenu from './BandMenu'
 
 export default function AppHeader() {
-    const { chosenBandId } = useAppContext()
+    const { selectedBandId } = useBands()
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
     return (
@@ -22,13 +22,13 @@ export default function AppHeader() {
                     <BandMenu />
                 </Box>
                 <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
-                    <Button color="inherit" component={Link} to={chosenBandId ? `/bands/${chosenBandId}` : '#'} disabled={!chosenBandId}>
+                    <Button color="inherit" component={Link} to={selectedBandId ? `/bands/${selectedBandId}` : '#'} disabled={!selectedBandId}>
                         <HomeIcon />  Home
                     </Button>
-                    <Button color="inherit" component={Link} to={chosenBandId ? `/bands/${chosenBandId}/search` : '#'} disabled={!chosenBandId}>
+                    <Button color="inherit" component={Link} to={selectedBandId ? `/bands/${selectedBandId}/search` : '#'} disabled={!selectedBandId}>
                         <SearchIcon /> Search
                     </Button>
-                    <Button color="inherit" component={Link} to={chosenBandId ? `/bands/${chosenBandId}/events` : '#'} disabled={!chosenBandId}>
+                    <Button color="inherit" component={Link} to={selectedBandId ? `/bands/${selectedBandId}/events` : '#'} disabled={!selectedBandId}>
                         <EventIcon /> Events
                     </Button>
                 </Box>
@@ -61,8 +61,8 @@ export default function AppHeader() {
                                 <Button
                                     color="inherit"
                                     component={Link}
-                                    to={chosenBandId ? `/bands/${chosenBandId}` : '#'}
-                                    disabled={!chosenBandId}
+                                    to={selectedBandId ? `/bands/${selectedBandId}` : '#'}
+                                    disabled={!selectedBandId}
                                     onClick={() => setMobileMenuOpen(false)}
                                 >
                                     <HomeIcon />  Home
@@ -70,8 +70,8 @@ export default function AppHeader() {
                                 <Button
                                     color="inherit"
                                     component={Link}
-                                    to={chosenBandId ? `/bands/${chosenBandId}/search` : '#'}
-                                    disabled={!chosenBandId}
+                                    to={selectedBandId ? `/bands/${selectedBandId}/search` : '#'}
+                                    disabled={!selectedBandId}
                                     onClick={() => setMobileMenuOpen(false)}
                                 >
                                     <SearchIcon /> Search
@@ -79,8 +79,8 @@ export default function AppHeader() {
                                 <Button
                                     color="inherit"
                                     component={Link}
-                                    to={chosenBandId ? `/bands/${chosenBandId}/events` : '#'}
-                                    disabled={!chosenBandId}
+                                    to={selectedBandId ? `/bands/${selectedBandId}/events` : '#'}
+                                    disabled={!selectedBandId}
                                     onClick={() => setMobileMenuOpen(false)}
                                 >
                                     <EventIcon /> Events

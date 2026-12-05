@@ -15,6 +15,7 @@ import {
 import type { Sheet } from '../App'
 import { useState } from 'react'
 import { mergePdfs } from '../PdfReader'
+import { useAuth } from '../contexts/authContext'
 import { createGroups } from '../utils/groupSheets'
 
 interface ListProps {
@@ -29,6 +30,7 @@ interface Alert {
 
 export default function SheetList(props: ListProps) {
   const { sheets, defaultGroupingOption } = props;
+  const { getIdToken } = useAuth()
   const successAlert: Alert = {
     message: 'Sheets merged successfully!',
     severity: 'success'
@@ -75,7 +77,7 @@ export default function SheetList(props: ListProps) {
                 />
                 <Button onClick={() => {
                   setLoadingNumber(groupNo)
-                  mergePdfs(group.sheets, group.title)
+                  mergePdfs(group.sheets, group.title, getIdToken)
                     .then(() => setOpenAlert(successAlert))
                     .catch((err) => { console.log(err); setOpenAlert(errorAlert) })
                     .finally(() => setLoadingNumber(-1))
