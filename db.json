@@ -1,14 +1,18 @@
 {
     "bands": [
         {
-            "id": "gos",
-            "name": "GOS"
+            "id": "friends",
+            "name": "Friends"
+        },
+        {
+            "id": "another-band",
+            "name": "Another Band"
         }
     ],
     "events": [
         {
             "id": "1",
-            "bandId": "gos",
+            "bandId": "friends",
             "title": "Spring Concert",
             "date": "2025-04-15",
             "time": "19:30",
@@ -57,7 +61,7 @@
         },
         {
             "id": "2",
-            "bandId": "gos",
+            "bandId": "friends",
             "title": "Jazz Night",
             "date": "2025-05-20",
             "time": "20:00",
@@ -100,7 +104,7 @@
         },
         {
             "id": "3",
-            "bandId": "gos",
+            "bandId": "friends",
             "title": "Student Recital",
             "date": "2025-06-10",
             "time": "15:00",
@@ -156,18 +160,18 @@
     "sheets": [
         {
             "file_id": "1hCaMGMXmzlziEpn93uXGe7QTWZHW1Sni",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - congas.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
             "instrument_name_en": "congas",
             "instrument_name_pol": "kongi",
             "voice": 1,
-            "url": "/files/gos/1hCaMGMXmzlziEpn93uXGe7QTWZHW1Sni.pdf"
+            "url": "/files/friends/1hCaMGMXmzlziEpn93uXGe7QTWZHW1Sni.pdf"
         },
         {
             "file_id": "1ontDQWqHtkLo2JC_fXzx1QYBnE_OB-Dp",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Tuba.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -175,11 +179,11 @@
             "instrument_name_pol": "tuba",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/1ontDQWqHtkLo2JC_fXzx1QYBnE_OB-Dp.pdf"
+            "url": "/files/friends/1ontDQWqHtkLo2JC_fXzx1QYBnE_OB-Dp.pdf"
         },
         {
             "file_id": "17ci4hKWlNwZkZDaaZVNH4G-gGwJQtXWL",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Tenorsx:Basscl.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -187,11 +191,11 @@
             "instrument_name_pol": "saksofon tenorowy",
             "voice": 1,
             "key": "Bb",
-            "url": "/files/gos/17ci4hKWlNwZkZDaaZVNH4G-gGwJQtXWL.pdf"
+            "url": "/files/friends/17ci4hKWlNwZkZDaaZVNH4G-gGwJQtXWL.pdf"
         },
         {
             "file_id": "1pRm9SZkNn2NhBTxMio45LPd84EqYAFUb",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Oboe.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -199,11 +203,11 @@
             "instrument_name_pol": "obój",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/1pRm9SZkNn2NhBTxMio45LPd84EqYAFUb.pdf"
+            "url": "/files/friends/1pRm9SZkNn2NhBTxMio45LPd84EqYAFUb.pdf"
         },
         {
             "file_id": "1QJh_EhS_lQYX_GgRyYc953Fl6v467RS-",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Bsax.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -211,43 +215,43 @@
             "instrument_name_pol": "saksofon barytonowy",
             "voice": 1,
             "key": "Eb",
-            "url": "/files/gos/1QJh_EhS_lQYX_GgRyYc953Fl6v467RS-.pdf"
+            "url": "/files/friends/1QJh_EhS_lQYX_GgRyYc953Fl6v467RS-.pdf"
         },
         {
             "file_id": "10QtvKAe7y1BxCZoianbaYH4H7zV4sm6N",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Score.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
             "instrument_name_en": "score",
             "instrument_name_pol": "partytura",
-            "url": "/files/gos/10QtvKAe7y1BxCZoianbaYH4H7zV4sm6N.pdf"
+            "url": "/files/friends/10QtvKAe7y1BxCZoianbaYH4H7zV4sm6N.pdf"
         },
         {
             "file_id": "1ZvirdXwL5q3Hu9iSNQRmIpBUrpdKoeGI",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Percussion 2.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
             "instrument_name_en": "snare drum",
             "instrument_name_pol": "werbel",
             "voice": 2,
-            "url": "/files/gos/1ZvirdXwL5q3Hu9iSNQRmIpBUrpdKoeGI.pdf"
+            "url": "/files/friends/1ZvirdXwL5q3Hu9iSNQRmIpBUrpdKoeGI.pdf"
         },
         {
             "file_id": "1no_ZmmRJelVaoUtKAp5mWvAYh8tPCry-",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Percussion 1.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
             "instrument_name_en": "snare drum",
             "instrument_name_pol": "werbel",
             "voice": 1,
-            "url": "/files/gos/1no_ZmmRJelVaoUtKAp5mWvAYh8tPCry-.pdf"
+            "url": "/files/friends/1no_ZmmRJelVaoUtKAp5mWvAYh8tPCry-.pdf"
         },
         {
             "file_id": "180AKqI253DzcfYjDdzCq2A8hP3arOZPs",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Trombone.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -255,11 +259,11 @@
             "instrument_name_pol": "puzon",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/180AKqI253DzcfYjDdzCq2A8hP3arOZPs.pdf"
+            "url": "/files/friends/180AKqI253DzcfYjDdzCq2A8hP3arOZPs.pdf"
         },
         {
             "file_id": "1FOlGu6W8zYBygJgdfD790Ziv-l5zx0MO",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Clarinet in Bb.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -267,11 +271,11 @@
             "instrument_name_pol": "klarnet",
             "voice": 1,
             "key": "Bb",
-            "url": "/files/gos/1FOlGu6W8zYBygJgdfD790Ziv-l5zx0MO.pdf"
+            "url": "/files/friends/1FOlGu6W8zYBygJgdfD790Ziv-l5zx0MO.pdf"
         },
         {
             "file_id": "1k_KoW1DYJ8DTgfoVWAMxxEUyO7evDYB_",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Horn in F.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -279,11 +283,11 @@
             "instrument_name_pol": "waltornia",
             "voice": 1,
             "key": "F",
-            "url": "/files/gos/1k_KoW1DYJ8DTgfoVWAMxxEUyO7evDYB_.pdf"
+            "url": "/files/friends/1k_KoW1DYJ8DTgfoVWAMxxEUyO7evDYB_.pdf"
         },
         {
             "file_id": "164WhGZGwRlAaMYISPhM3m3ZIC6NafInk",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Alto Sax..pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -291,11 +295,11 @@
             "instrument_name_pol": "saksofon altowy",
             "voice": 1,
             "key": "Eb",
-            "url": "/files/gos/164WhGZGwRlAaMYISPhM3m3ZIC6NafInk.pdf"
+            "url": "/files/friends/164WhGZGwRlAaMYISPhM3m3ZIC6NafInk.pdf"
         },
         {
             "file_id": "18Mym4HHkj-cYE1I8gxWnoDK7Xa30lOPr",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Trumpet in Bb.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -303,11 +307,11 @@
             "instrument_name_pol": "trąbka",
             "voice": 1,
             "key": "Bb",
-            "url": "/files/gos/18Mym4HHkj-cYE1I8gxWnoDK7Xa30lOPr.pdf"
+            "url": "/files/friends/18Mym4HHkj-cYE1I8gxWnoDK7Xa30lOPr.pdf"
         },
         {
             "file_id": "13UBDDseUmyOZJEQc6Gcy81BZPW5jpGgr",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Flute.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -315,11 +319,11 @@
             "instrument_name_pol": "flet",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/13UBDDseUmyOZJEQc6Gcy81BZPW5jpGgr.pdf"
+            "url": "/files/friends/13UBDDseUmyOZJEQc6Gcy81BZPW5jpGgr.pdf"
         },
         {
             "file_id": "1VGkkryp0NS_7onxyjuV9jX-GzIIxA_UR",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "Dusty Trails - Bells.pdf",
             "title": "Dusty Trails",
             "group_key": "dusty-trails",
@@ -327,43 +331,43 @@
             "instrument_name_pol": "dzwonki",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/1VGkkryp0NS_7onxyjuV9jX-GzIIxA_UR.pdf"
+            "url": "/files/friends/1VGkkryp0NS_7onxyjuV9jX-GzIIxA_UR.pdf"
         },
         {
             "file_id": "1T4MIPYlNllCEMTdMAKSKumUu0xMTDY02",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": " The Kerry Bog - Score.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
             "instrument_name_en": "score",
             "instrument_name_pol": "partytura",
-            "url": "/files/gos/1T4MIPYlNllCEMTdMAKSKumUu0xMTDY02.pdf"
+            "url": "/files/friends/1T4MIPYlNllCEMTdMAKSKumUu0xMTDY02.pdf"
         },
         {
             "file_id": "12Lsun8EqmZiTJftzPmeLCYNHS69lpQ8c",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - Horn in F.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
             "instrument_name_en": "french horn",
             "instrument_name_pol": "waltornia",
             "key": "F",
-            "url": "/files/gos/12Lsun8EqmZiTJftzPmeLCYNHS69lpQ8c.pdf"
+            "url": "/files/friends/12Lsun8EqmZiTJftzPmeLCYNHS69lpQ8c.pdf"
         },
         {
             "file_id": "1euLp9_kLhn-jkalTQ_VYvIW03dzLDOo1",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - tenor:bass drum.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
             "instrument_name_en": "bass drum",
             "instrument_name_pol": "bęben basowy",
             "voice": 1,
-            "url": "/files/gos/1euLp9_kLhn-jkalTQ_VYvIW03dzLDOo1.pdf"
+            "url": "/files/friends/1euLp9_kLhn-jkalTQ_VYvIW03dzLDOo1.pdf"
         },
         {
             "file_id": "1YMvRcTtg6BPkx8vFz-GJ4-r1qPMVP0zN",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - trombone.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -371,22 +375,22 @@
             "instrument_name_pol": "puzon",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/1YMvRcTtg6BPkx8vFz-GJ4-r1qPMVP0zN.pdf"
+            "url": "/files/friends/1YMvRcTtg6BPkx8vFz-GJ4-r1qPMVP0zN.pdf"
         },
         {
             "file_id": "1YNLA3EitRY_N3wkDsBOcyTzgfcuBjIvl",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - timpani.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
             "instrument_name_en": "timpani",
             "instrument_name_pol": "kotły",
             "voice": 1,
-            "url": "/files/gos/1YNLA3EitRY_N3wkDsBOcyTzgfcuBjIvl.pdf"
+            "url": "/files/friends/1YNLA3EitRY_N3wkDsBOcyTzgfcuBjIvl.pdf"
         },
         {
             "file_id": "1wHubcRwTOAzAJ8arD_BTyyiOl5lqJ0pw",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - tuba.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -394,11 +398,11 @@
             "instrument_name_pol": "tuba",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/1wHubcRwTOAzAJ8arD_BTyyiOl5lqJ0pw.pdf"
+            "url": "/files/friends/1wHubcRwTOAzAJ8arD_BTyyiOl5lqJ0pw.pdf"
         },
         {
             "file_id": "1ACbz3qz7qtTMaht_InWLnxuuDWAPw16t",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - trumpet.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -406,22 +410,22 @@
             "instrument_name_pol": "trąbka",
             "voice": 1,
             "key": "Bb",
-            "url": "/files/gos/1ACbz3qz7qtTMaht_InWLnxuuDWAPw16t.pdf"
+            "url": "/files/friends/1ACbz3qz7qtTMaht_InWLnxuuDWAPw16t.pdf"
         },
         {
             "file_id": "10le_8362kaWmLil3kJQxSeC3aJ6KmzjV",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - tambourine.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
             "instrument_name_en": "tambourine",
             "instrument_name_pol": "tamburyn",
             "voice": 1,
-            "url": "/files/gos/10le_8362kaWmLil3kJQxSeC3aJ6KmzjV.pdf"
+            "url": "/files/friends/10le_8362kaWmLil3kJQxSeC3aJ6KmzjV.pdf"
         },
         {
             "file_id": "1vD9xscDxDpTbOSotW3wGoGlbMNMDEAjf",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - flute.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -429,11 +433,11 @@
             "instrument_name_pol": "flet",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/1vD9xscDxDpTbOSotW3wGoGlbMNMDEAjf.pdf"
+            "url": "/files/friends/1vD9xscDxDpTbOSotW3wGoGlbMNMDEAjf.pdf"
         },
         {
             "file_id": "1Bjvgk3oDqPyV93RvigRylbvF29nIszdk",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - tenor sax.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -441,11 +445,11 @@
             "instrument_name_pol": "saksofon tenorowy",
             "voice": 1,
             "key": "Bb",
-            "url": "/files/gos/1Bjvgk3oDqPyV93RvigRylbvF29nIszdk.pdf"
+            "url": "/files/friends/1Bjvgk3oDqPyV93RvigRylbvF29nIszdk.pdf"
         },
         {
             "file_id": "1RZ38K9g1r6Rw-yVLsOQri1FgfPAVZNUo",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - bari sax.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -453,11 +457,11 @@
             "instrument_name_pol": "saksofon barytonowy",
             "voice": 1,
             "key": "Eb",
-            "url": "/files/gos/1RZ38K9g1r6Rw-yVLsOQri1FgfPAVZNUo.pdf"
+            "url": "/files/friends/1RZ38K9g1r6Rw-yVLsOQri1FgfPAVZNUo.pdf"
         },
         {
             "file_id": "13jc8A1oslStQ5PMw2iG6KSiNeHMKP6nu",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - alto sax.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -465,11 +469,11 @@
             "instrument_name_pol": "saksofon altowy",
             "voice": 1,
             "key": "Eb",
-            "url": "/files/gos/13jc8A1oslStQ5PMw2iG6KSiNeHMKP6nu.pdf"
+            "url": "/files/friends/13jc8A1oslStQ5PMw2iG6KSiNeHMKP6nu.pdf"
         },
         {
             "file_id": "15O_bFPwVTqLVIU_t5jO6IBSIaf9YkqgQ",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - bells.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -477,11 +481,11 @@
             "instrument_name_pol": "dzwonki",
             "voice": 1,
             "key": "C",
-            "url": "/files/gos/15O_bFPwVTqLVIU_t5jO6IBSIaf9YkqgQ.pdf"
+            "url": "/files/friends/15O_bFPwVTqLVIU_t5jO6IBSIaf9YkqgQ.pdf"
         },
         {
             "file_id": "18pWUfu9vLz_HunZfJOjyXmDqintqrXBS",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - clarinet.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -489,11 +493,11 @@
             "instrument_name_pol": "klarnet",
             "voice": 1,
             "key": "Bb",
-            "url": "/files/gos/18pWUfu9vLz_HunZfJOjyXmDqintqrXBS.pdf"
+            "url": "/files/friends/18pWUfu9vLz_HunZfJOjyXmDqintqrXBS.pdf"
         },
         {
             "file_id": "1l-ihnoCFMXANYBbt6erC9kMVKubAT4JI",
-            "bandId": "gos",
+            "bandId": "friends",
             "file_name": "The Kerry Bog - bass clar.pdf",
             "title": "The Kerry Bog",
             "group_key": "the-kerry-bog",
@@ -501,7 +505,7 @@
             "instrument_name_pol": "klarnet basowy",
             "voice": 1,
             "key": "Bb",
-            "url": "/files/gos/1l-ihnoCFMXANYBbt6erC9kMVKubAT4JI.pdf"
+            "url": "/files/friends/1l-ihnoCFMXANYBbt6erC9kMVKubAT4JI.pdf"
         }
     ]
 }
